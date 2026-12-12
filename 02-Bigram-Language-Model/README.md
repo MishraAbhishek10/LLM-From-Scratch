@@ -1,4 +1,4 @@
-# Bigram Language Models
+# Bigram Language Model
 
 This project explores character-level language modeling through two different approaches:
 
