@@ -59,28 +59,30 @@ after attention.
 
 ### Configuration and results
 
-  Metric                   Result
-  --------------------- ---------
-  Vocabulary size              27
-  Context length               16
-  Embedding dimension          64
-  Attention dimension          32
-  Attention heads               1
-  Training steps           50,000
-  Total parameters          9,787
-  Training loss            2.3281
-  Validation loss          2.3345
-  Test loss                2.3403
-  Test perplexity         10.3844
-  Test accuracy            27.44%
+  | Metric | Result |
+|---|---:|
+| Vocabulary Size | 27 |
+| Context Length | 16 |
+| Embedding Dimension | 64 |
+| Attention Dimension | 32 |
+| Attention Heads | 1 |
+| Training Steps | 50,000 |
+| Total Parameters | 9,787 |
+| Training Loss | 2.3281 |
+| Validation Loss | 2.3345 |
+| Test Loss | 2.3403 |
+| Test Perplexity | 10.3844 |
+| Test Accuracy | 27.44% |
 
 ### Observation
 
 <p align="center">
-  <img src="images/self_attention.png" width="700">
+  <img src="Images/SA_G.png" width="700">
   <br>
-  <b>Figure 1: Single-Head Causal Self-Attention Architecture</b>
+  <b>Figure 2: Self Attention Model Training Graph </b>
 </p>
+
+### Conclusion 
 
 This model learns to use preceding characters when predicting the next
 character. It establishes the attention-based baseline for the following
@@ -132,24 +134,31 @@ residual connections or Layer Normalization.
 
 ### Configuration and results
 
-  Metric                         Result
-  --------------------- ---------------
-  Vocabulary size                    27
-  Context length                     16
-  Embedding dimension                64
-  Attention dimension                32
-  Attention heads                     1
-  FFN dimensions          32 → 128 → 32
-  Training steps                 50,000
-  Total parameters               18,139
-  Training loss                  2.1219
-  Validation loss                2.1405
-  Test loss                      2.1433
-  Test perplexity                8.5273
-  Test accuracy                  32.64%
+  | Metric | Result |
+|---|---:|
+| Vocabulary Size | 27 |
+| Context Length | 16 |
+| Embedding Dimension | 64 |
+| Attention Dimension | 32 |
+| Attention Heads | 1 |
+| FFN Dimensions | 32 → 128 → 32 |
+| Training Steps | 50,000 |
+| Total Parameters | 18,139 |
+| Training Loss | 2.1219 |
+| Validation Loss | 2.1405 |
+| Test Loss | 2.1433 |
+| Test Perplexity | 8.5273 |
+| Test Accuracy | 32.64% |
 
 ### Observation
+<p align="center">
+  <img src="Images/SAFF_G.png" width="700">
+  <br>
+  <b>Figure 2: Self Attention Model Training Graph </b>
+</p>
 
+
+### Conclusion 
 Compared with the first model, adding the FFN increased the parameter
 count from 9,787 to 18,139. Test loss decreased from 2.3403 to 2.1433,
 perplexity decreased from 10.3844 to 8.5273, and test accuracy increased
@@ -212,24 +221,32 @@ residual connections or Layer Normalization.
 
 ### Configuration and results
 
-  Metric                                      Result
-  ---------------------------------- ---------------
-  Vocabulary size                                 27
-  Context length                                  16
-  Embedding dimension                             64
-  Number of attention heads                        4
-  Dimension per head                              16
-  Concatenated attention dimension                64
-  FFN dimensions                       64 → 256 → 64
-  Training steps                              50,000
-  Total parameters                            54,043
-  Training loss                               1.9843
-  Validation loss                             2.0787
-  Test loss                                   2.0850
-  Test perplexity                             8.0449
-  Test accuracy                               34.63%
+  | Metric | Result |
+|---|---:|
+| Vocabulary Size | 27 |
+| Context Length | 16 |
+| Embedding Dimension | 64 |
+| Number of Attention Heads | 4 |
+| Dimension Per Head | 16 |
+| Concatenated Attention Dimension | 64 |
+| FFN Dimensions | 64 → 256 → 64 |
+| Training Steps | 50,000 |
+| Total Parameters | 54,043 |
+| Training Loss | 1.9843 |
+| Validation Loss | 2.0787 |
+| Test Loss | 2.0850 |
+| Test Perplexity | 8.0449 |
+| Test Accuracy | 34.63% |
 
 ### Observation
+
+<p align="center">
+  <img src="Images/MHSA_G.png" width="700">
+  <br>
+  <b>Figure 2: Self Attention Model Training Graph </b>
+</p>
+
+### Conclusion 
 
 The four-head model achieved the best test metrics among these three
 experiments: the lowest test loss and perplexity, and the highest test
@@ -243,38 +260,18 @@ substantial increase in model size.
 ------------------------------------------------------------------------
 
 ## 4. Comparison of all three models
-
-  -----------------------------------------------------------------------
-  Metric                Single-Head        Single-Head         Multi-Head
-                          Attention    Attention + FFN    Attention + FFN
-  -------------- ------------------ ------------------ ------------------
-  Attention                       1                  1                  4
-  heads                                                
-
-  Dimension per                  32                 32        16 per head
-  head /                                               
-  attention                                            
-  output                                               
-
-  FFN                            No                Yes                Yes
-
-  FFN dimensions                ---      32 → 128 → 32      64 → 256 → 64
-
-  Total                       9,787             18,139             54,043
-  parameters                                           
-
-  Training loss              2.3281             2.1219             1.9843
-
-  Validation                 2.3345             2.1405             2.0787
-  loss                                                 
-
-  Test loss                  2.3403             2.1433         **2.0850**
-
-  Test                      10.3844             8.5273         **8.0449**
-  perplexity                                           
-
-  Test accuracy              27.44%             32.64%         **34.63%**
-  -----------------------------------------------------------------------
+| Metric | Single-Head Attention | Single-Head Attention + FFN | Multi-Head Attention + FFN |
+|---|---:|---:|---:|
+| Attention Heads | 1 | 1 | 4 |
+| Dimension Per Head / Attention Output | 32 | 32 | 16 per head |
+| FFN | No | Yes | Yes |
+| FFN Dimensions | — | 32 → 128 → 32 | 64 → 256 → 64 |
+| Total Parameters | 9,787 | 18,139 | 54,043 |
+| Training Loss | 2.3281 | 2.1219 | 1.9843 |
+| Validation Loss | 2.3345 | 2.1405 | 2.0787 |
+| Test Loss | 2.3403 | 2.1433 | **2.0850** |
+| Test Perplexity | 10.3844 | 8.5273 | **8.0449** |
+| Test Accuracy | 27.44% | 32.64% | **34.63%** |
 
 ### Key outcomes
 
