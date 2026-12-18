@@ -8,7 +8,7 @@ and feed-forward layers affect next-character prediction.
 ## Dataset and shared experimental setup
 
 -   **Task:** Character-level next-token prediction.
--   **Dataset:** Names dataset (`names.txt`), containing 32,033 names.
+-   **Dataset:** Names dataset (`names.txt`) By Andrej Karpathy , containing 32,033 names.
 -   **Vocabulary:** 27 characters, including `.` as the start/end token.
 -   **Context length:** 16 characters.
 -   **Batch size:** 32.
