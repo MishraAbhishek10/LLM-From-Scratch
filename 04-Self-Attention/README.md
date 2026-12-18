@@ -124,7 +124,7 @@ processing each attention output.
 **Architecture flow**
 
 <p align="center">
-  <img src="Images/Single_Head_Casual_Self_Attention_Feedforward_Archi.png" width="700">
+  <img src="Images/Single_Head_Casual_Self_Attention_FeedForward_Archi.png" width="700">
   <br>
   <b>Figure 1: Single-Head Causal Self-Attention Architecture</b>
 </p>
@@ -218,7 +218,7 @@ rather than relying on a single attention head.
 **Architecture flow**
 
 <p align="center">
-  <img src="images/self_attention.png" width="700">
+  <img src="Images/Multihead_Self_Attention_Archi.png" width="700">
   <br>
   <b>Figure 1: Single-Head Causal Self-Attention Architecture</b>
 </p>
