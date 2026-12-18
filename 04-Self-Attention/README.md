@@ -57,12 +57,6 @@ language model.
 This baseline contains one attention head and no feed-forward network
 after attention.
 
-<p align="center">
-  <img src="images/self_attention.png" width="700">
-  <br>
-  <b>Figure 1: Single-Head Causal Self-Attention Architecture</b>
-</p>
-
 ### Configuration and results
 
   Metric                   Result
@@ -135,12 +129,6 @@ The FFN is applied independently at each sequence position. This
 implementation is a simple attention-plus-FFN model; it does not include
 residual connections or Layer Normalization.
 
-<p align="center">
-  <img src="images/self_attention.png" width="700">
-  <br>
-  <b>Figure 1: Single-Head Causal Self-Attention Architecture</b>
-</p>
-
 
 ### Configuration and results
 
@@ -161,12 +149,6 @@ residual connections or Layer Normalization.
   Test accuracy                  32.64%
 
 ### Observation
-
-<p align="center">
-  <img src="images/self_attention.png" width="700">
-  <br>
-  <b>Figure 1: Single-Head Causal Self-Attention Architecture</b>
-</p>
 
 Compared with the first model, adding the FFN increased the parameter
 count from 9,787 to 18,139. Test loss decreased from 2.3403 to 2.1433,
@@ -248,12 +230,6 @@ residual connections or Layer Normalization.
   Test accuracy                               34.63%
 
 ### Observation
-
-<p align="center">
-  <img src="images/self_attention.png" width="700">
-  <br>
-  <b>Figure 1: Single-Head Causal Self-Attention Architecture</b>
-</p>
 
 The four-head model achieved the best test metrics among these three
 experiments: the lowest test loss and perplexity, and the highest test
