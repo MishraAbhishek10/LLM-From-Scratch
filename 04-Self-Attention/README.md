@@ -47,7 +47,7 @@ language model.
 **Architecture flow**
 
 <p align="center">
-  <img src="images/Single_Head_Casual_Self_Attention_Archi.png" width="700">
+  <img src="Images/Single_Head_Casual_Self_Attention_Archi.png" width="700">
   <br>
   <b>Figure 1: Single-Head Causal Self-Attention Architecture</b>
 </p>
