@@ -46,10 +46,22 @@ language model.
 
 **Architecture flow**
 
+<p align="center">
+  <img src="images/self_attention.png" width="700">
+  <br>
+  <b>Figure 1: Single-Head Causal Self-Attention Architecture</b>
+</p>
+
 `Token Embedding + Positional Embedding (64) → Causal Self-Attention (64 → 32) → Linear Language-Model Head (32 → 27)`
 
 This baseline contains one attention head and no feed-forward network
 after attention.
+
+<p align="center">
+  <img src="images/self_attention.png" width="700">
+  <br>
+  <b>Figure 1: Single-Head Causal Self-Attention Architecture</b>
+</p>
 
 ### Configuration and results
 
@@ -70,10 +82,17 @@ after attention.
 
 ### Observation
 
+<p align="center">
+  <img src="images/self_attention.png" width="700">
+  <br>
+  <b>Figure 1: Single-Head Causal Self-Attention Architecture</b>
+</p>
+
 This model learns to use preceding characters when predicting the next
 character. It establishes the attention-based baseline for the following
 experiments. Its single attention head produces one attention-based
 representation for each position.
+
 
 ------------------------------------------------------------------------
 
@@ -104,11 +123,24 @@ processing each attention output.
 
 **Architecture flow**
 
+<p align="center">
+  <img src="images/self_attention.png" width="700">
+  <br>
+  <b>Figure 1: Single-Head Causal Self-Attention Architecture</b>
+</p>
+
 `Token Embedding + Positional Embedding (64) → Single-Head Causal Self-Attention (64 → 32) → FFN (32 → 128 → 32) → Linear Head (32 → 27)`
 
 The FFN is applied independently at each sequence position. This
 implementation is a simple attention-plus-FFN model; it does not include
 residual connections or Layer Normalization.
+
+<p align="center">
+  <img src="images/self_attention.png" width="700">
+  <br>
+  <b>Figure 1: Single-Head Causal Self-Attention Architecture</b>
+</p>
+
 
 ### Configuration and results
 
@@ -129,6 +161,12 @@ residual connections or Layer Normalization.
   Test accuracy                  32.64%
 
 ### Observation
+
+<p align="center">
+  <img src="images/self_attention.png" width="700">
+  <br>
+  <b>Figure 1: Single-Head Causal Self-Attention Architecture</b>
+</p>
 
 Compared with the first model, adding the FFN increased the parameter
 count from 9,787 to 18,139. Test loss decreased from 2.3403 to 2.1433,
@@ -154,6 +192,7 @@ rather than relying on a single attention head.
 
 ### Architecture
 
+
 1.  **Token and positional embeddings:** Produce 64-dimensional
     representations.
 2.  **Four causal self-attention heads:**
@@ -177,6 +216,12 @@ rather than relying on a single attention head.
     vocabulary logits.
 
 **Architecture flow**
+
+<p align="center">
+  <img src="images/self_attention.png" width="700">
+  <br>
+  <b>Figure 1: Single-Head Causal Self-Attention Architecture</b>
+</p>
 
 `Token Embedding + Positional Embedding (64) → 4 Causal Attention Heads (16 dimensions each) → Concatenate (64) → Output Projection (64) → FFN (64 → 256 → 64) → Linear Head (64 → 27)`
 
@@ -203,6 +248,12 @@ residual connections or Layer Normalization.
   Test accuracy                               34.63%
 
 ### Observation
+
+<p align="center">
+  <img src="images/self_attention.png" width="700">
+  <br>
+  <b>Figure 1: Single-Head Causal Self-Attention Architecture</b>
+</p>
 
 The four-head model achieved the best test metrics among these three
 experiments: the lowest test loss and perplexity, and the highest test
