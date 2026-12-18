@@ -126,7 +126,7 @@ processing each attention output.
 <p align="center">
   <img src="Images/Single_Head_Casual_Self_Attention_FeedForward_Archi.png" width="700">
   <br>
-  <b>Figure 1: Single-Head Causal Self-Attention Architecture</b>
+  <b>Figure 1: Single-Head Causal Self-Attention + Feed Forward Architecture</b>
 </p>
 
 `Token Embedding + Positional Embedding (64) → Single-Head Causal Self-Attention (64 → 32) → FFN (32 → 128 → 32) → Linear Head (32 → 27)`
@@ -218,9 +218,9 @@ rather than relying on a single attention head.
 **Architecture flow**
 
 <p align="center">
-  <img src="Images/Multihead_Self_Attention_Archi.png" width="700">
+  <img src="Images/Multihead_Casual_Self_Attention_Archi.png" width="700">
   <br>
-  <b>Figure 1: Single-Head Causal Self-Attention Architecture</b>
+  <b>Figure 1: Multi-Head Causal Self-Attention Architecture</b>
 </p>
 
 `Token Embedding + Positional Embedding (64) → 4 Causal Attention Heads (16 dimensions each) → Concatenate (64) → Output Projection (64) → FFN (64 → 256 → 64) → Linear Head (64 → 27)`
