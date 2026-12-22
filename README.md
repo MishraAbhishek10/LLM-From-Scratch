@@ -297,10 +297,15 @@ LLM-From-Scratch/
 *The repository structure may evolve as new implementations and experiments are added.*
 
 ## Learning Philosophy
-
 Every project is approached through practical implementation.
 
 Rather than directly relying on high-level abstractions, the goal is to understand the underlying mathematics, implement essential operations, train the models, and analyze their behaviour.
+
+This journey is also inspired by **Andrej Karpathy's educational work**, particularly his [nanoGPT](https://github.com/karpathy/nanoGPT) project, which demonstrates how a GPT-style language model can be implemented and trained with a relatively compact codebase.
+
+His approach to making deep learning concepts understandable through hands-on implementation motivates this project.
+
+The goal is to learn from these foundational ideas, understand the architecture and training process at every stage, and eventually build my own GPT model from random initialization.
 
 The journey follows a gradual progression:
 
